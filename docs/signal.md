@@ -8,7 +8,6 @@ Only those who are designated as "Admin" in the group can invite new members. Th
 
 - Neil Shephard
 - Trevor Wilson
-- Steve Lismore
 - Adam Chambers
 
 There are two methods of adding members to the group and which is used depends on whether you have the persons contact
@@ -21,13 +20,13 @@ phone number already.
 === "Without Phone Number"
 
     If you don't already have a persons mobile phone number there is a link for adding people to the group which you can
-    send to those you wish to add to the group. To avoid SPAM this is not listed on this site, please message an admin for
-    this URL (Neil Shephard will definitely have it).
+    send to those you wish to invite. To avoid SPAM this is not listed on this site, please message an admin for
+    this URL who will find it under the "Settings" section of the group chat (Neil Shephard will definitely have it).
 
 ## Polls
 
 On 2025-11-09 Signal [introduced polls][signal_polls] which make it straight-forward to conduct a poll of group
-members. It is possible to allow both a single or multiple responses to a given poll.
+members. It is possible to allow both single or multiple responses to a given poll.
 
 ## Pinned Messages
 
