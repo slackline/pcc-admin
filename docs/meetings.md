@@ -1,8 +1,9 @@
 # Meetings
 
-Scheduling meetings of the committee or otherwise requires surveying when most committee members are able to
+Scheduling meetings of the committee or otherwise requires surveying when most (committee) members are able to
 meet. Typically the date for next committee meetings is decided at the end of a meeting but it may be deferred in which
-case a [signal poll](../signal#polls).
+case a [signal poll](../signal#polls) may be used. Alternatively one of many scheduling tools may be used. Two are
+listed below with simple instructions on how to use them.
 
 ## When2meet
 

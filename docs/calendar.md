@@ -28,22 +28,25 @@ it may make sense to transfer ownership and responsibility of these tasks to the
 
 In order to work the schedule needs to be saved as a [Google Sheets][google_sheets] with columns in a specific
 order. The current spreadsheet to which events can be added to [Peak Climbing Club Schedule][pcc_schedule]. There are
-two worksheets `schedule` and `trips`. The former is for evening and weekend days out, the later for weekend meets away
-and longer trips.
+three worksheets...
+
+- `schedule` - for evening and weekend days out.
+- `trips` - for weekend meets away and longer trips.
+- `peak_crag_notes` - notes on Peak District crags, walk-in time, parking details and the pub to visit afterwards.
 
 ### Schedule
 
-The columns (aka "Schema") of this sheet is as follows
+The columns (aka "Schema") of this sheet are as follows
 
 | Column           | Type    | Description                                                              |
 | :--------------- | ------- | ------------------------------------------------------------------------ |
 | `CalendarID`     | str     | Calendar to which the event should be added.                             |
 | `Date`           | date    | Date in [ISO8601][iso8601] `YYYY-MM-DD` format.                          |
 | `Start Time`     | time    | Time in `HH:MM` format.                                                  |
-| `End Time`       | time    | Time in `HH:MM` format.                                                  |
+| `End Time`       | time    | Time in `HH:MM` format. This can be set to Civil Twilight.               |
 | `Primary Venue`  | str     | Venue for the event, typically a crag or indoor wall.                    |
 | `Backup`         | str     | Backup venue.                                                            |
-| `Pub`            | str     | Pub for post-climbing refreshments                                       |
+| `Pub`            | str     | Pub for post-climbing refreshments, uses a `=VLOOKUP()` to find the      |
 | `Notes`          | str     | Notes, typically around parking at the proposed venue.                   |
 | `EventStart`     | formula | `Date` + `Start Time` combined to a single field (used in calendar)      |
 | `EventEnd`       | formula | `Date` + `End Time` combined to a single field (used in calendar)        |
@@ -53,7 +56,7 @@ The columns (aka "Schema") of this sheet is as follows
 
 ### Trips
 
-The columns (aka "Schema") of this sheet is as follows
+The columns (aka "Schema") of this sheet are as follows
 
 | Column         | Type | Description                                                   |
 | -------------- | ---- | ------------------------------------------------------------- |
@@ -61,6 +64,19 @@ The columns (aka "Schema") of this sheet is as follows
 | `EventEnd`     | date | Date in [ISO8610][iso8601] format.                            |
 | `EventName`    | str  | Short description of event, either training or venue of trip. |
 | `EventDetails` | str  | Typically the co-ordinator of the event.                      |
+
+### Peak Crag Notes
+
+The columns (aka "Schema") of this sheet are as follows.
+
+| Column         | Type | Description                                               |
+| -------------- | ---- | --------------------------------------------------------- |
+| `Location`     | str  | Venue/location.                                           |
+| `Pub`          | str  | Pub for refreshments post climbing.                       |
+| `Walk in Time` | str  | Estimated approach time.                                  |
+| `Notes`        | str  | Notes about the venue, often includes details of parking. |
+
+This table is used to lookup values to automatically populate those in the `schedule` sheet.
 
 ## Google Calendar
 
@@ -87,10 +103,11 @@ Schedule][pcc_schedule] Google Sheet into the Peak Climbing Club Calendars (both
 has to reside under an individuals Google account but a copy of the script is version controlled as part of this
 repository (see [PCC Calendar Script][gs_pcc_script]).
 
-The script pulls out specific columns, based on the argument `event_start_col` provided to the `schedule()` function for
-a fixed number of rows, the code is fairly lazy and expects this to be the date on which events starts which is
-ultimately stored in the `begin` variable and for it to be followed columns in a specific order, the next being
-`EventEnd` (stored in `end`), then `EventName` (stored in `venue`) and finally `EventDetails` (stored in `description`).
+The [script][pcc_calendar_script] pulls out specific columns, based on the argument `event_start_col` provided to the
+`schedule()` function for a fixed number of rows, the code is fairly lazy and expects this to be the date on which
+events starts which is ultimately stored in the `begin` variable and for it to be followed columns in a specific order,
+the next being `EventEnd` (stored in `end`), then `EventName` (stored in `venue`) and finally `EventDetails` (stored in
+`description`).
 
 Existing events from `2025-01-01` through to `2030-01-01` are removed, this avoids duplicate entries occurring when the
 script is re-run (a lazy option rather than checking to see if an event already exists which does have some drawbacks).
@@ -105,7 +122,7 @@ particularly familiar with and therefore there is considerable scope for improve
 
 When ready to run the script use the **Run** button on the Google Scripts page. You can view the log messages in the
 console and all being well it should sit there and churn away. It takes a while as a short pause between each submission
-is required to avoid hitting the API rate limits.
+is required to avoid hitting the API rate limits. Currently set to `30`.
 
 ## Limitations
 
@@ -114,8 +131,15 @@ currently `400`, can be increased if required. Ideally this limit should be very
 if an event exists and _not_ add it if it does, but as mentioned this is a messy hack. There are two options if the
 number of rows in the Spreadsheets exceeds `400`
 
-1. Remove old events.
+1. Delete old events from source spreadsheet.
 2. Increase the threshold in the script.
+3. Modify the row on which the Google Script starts reading (this will ultimately result in the loss of older events
+   from the calendar as these are removed by the Script.)
+
+### Increase Threshold
+
+To increase the number of rows that are obtained the third argument to `spreadsheetetRange()` function on line 76 of the
+[script][pcc_calendar_script].
 
 ## Using the Calendar
 
@@ -141,6 +165,7 @@ calendar system used.
 [ical]: https://en.wikipedia.org/wiki/ICalendar
 [iso8601]: https://en.wikipedia.org/wiki/ISO_8601
 [js]: https://en.wikipedia.org/wiki/JavaScript
+[pcc_calendar_script]: https://script.google.com/home/projects/1vUmFzjKxNtL1PfeqA20rlxDVZu23Va6NleDN1pZoJMpdIBoE-Ozm502j/edit
 [pcc_calendar_local]: https://calendar.google.com/calendar/embed?src=3412ff22d718172b3eccf2e345bb09be43f8c46771e10dc29f9f8d085fa2a053%40group.calendar.google.com&ctz=Europe%2FLondon
 [pcc_calendar_trips]: https://calendar.google.com/calendar/embed?src=2f51a5bcf421937822c08f6fcbbde00ab453f958e1df1fdc277cac9256235034%40group.calendar.google.com&ctz=Europe%2FLondon
 [pcc_schedule]: https://docs.google.com/spreadsheets/d/14bFheHdIk8RrWQsDYKMBgmciu9zmjT80zzLd8skBSug/
