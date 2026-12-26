@@ -4,3 +4,6 @@ pcc_admin.egg-info/
 # Emacs
 *~
 \#*
+
+# Zensical/mkdocs built documentation
+/site
