@@ -1,0 +1,21 @@
+name: Publish
+on:
+  push:
+    branches: main
+jobs:
+  publish:
+    runs-on: codeberg-tiny-lazy
+    steps:
+      - name: "Checkout the repository"
+        uses: actions/checkout@v7
+      - name: "Install dependencies"
+        uses: https://github.com/astral-sh/setup-uv@v7
+      - name: "Build site"
+        run: uv run zensical build --clean
+      - name: "Deploy to slackline.codeberg.page/pcc-admin"
+        if: ${{ forgejo.event.repository.name != 'pages' }}
+        uses: actions/git-pages@v2
+        with:
+          site: https://${{ forgejo.event.repository.owner.username }}.codeberg.page/${{ forgejo.event.repository.name }}/
+          token: ${{ forgejo.token }}
+          source: site/
