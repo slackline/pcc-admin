@@ -17,6 +17,8 @@ globs:
   - "**/*.md"
 
 ignores:
+  - ".venv/**/*.md"
+  - "calendar_info.md"
   - "tmp/**/*.md"
   - "docs/api/**/*.md"
   - "TODO.md"
