@@ -4,7 +4,7 @@ The club exists for its members.
 
 ## New Members
 
-The committee has several New Members roles, two people share the responsibility of _Membership Secretary_ for welcoming
+The committee has two New Members roles, the responsibility of _Membership Secretary_ who is responsible for welcoming
 new members and keeping on top of the administration involved with joining and renewing membership. There is also at
 least one _New Member Representative_ who sits on the committee at any one time who's role it is to represent issues
 that new members may experience.
